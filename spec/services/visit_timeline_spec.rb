@@ -72,7 +72,7 @@ RSpec.describe VisitTimeline do
       end
 
       it 'handles nil creator gracefully' do
-        _, cancelled = events
+        _, _, cancelled = events
         expect(cancelled.state).to eq('cancelled')
         expect(cancelled.user_name).to be_nil
       end
