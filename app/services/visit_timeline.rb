@@ -11,10 +11,17 @@ class VisitTimeline
 
     def user_name
       # TODO: revisit when we have user names
-      if @user.is_a?(Visitor)
+      return nil if @user.nil?
+
+      case @user
+      when Visitor
         @user.full_name
-      elsif @user.is_a?(User)
+      when User
         @user.email
+      else
+        # Log unexpected creator types for debugging
+        Rails.logger.warn("Unexpected creator type for visit state change: #{@user.class.name}")
+        nil
       end
     end
   end
