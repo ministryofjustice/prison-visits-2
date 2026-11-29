@@ -93,6 +93,18 @@ RSpec.describe VisitTimeline do
         expect(cancelled.state).to eq('cancelled')
         expect(cancelled.user_name).to eq(visit.principal_visitor.full_name)
       end
+
+      it 'resolves a public-app cancellation creator' do
+        cancelled = visit.visit_state_changes.find_by!(visit_state: 'cancelled')
+        cancelled.update!(
+          creator_type: 'Staff::Visitor',
+          creator_id: visit.principal_visitor.id)
+        visit.reload
+
+        expect(cancelled.reload.creator).to eq(visit.principal_visitor)
+        cancelled_event = events.find { |event| event.state == 'cancelled' }
+        expect(cancelled_event.user_name).to eq(visit.principal_visitor.full_name)
+      end
     end
   end
 end
