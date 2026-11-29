@@ -82,14 +82,14 @@ RSpec.describe VisitTimeline do
       before do
         visit.accept
         VisitStateChange.last.update!(creator: visit.principal_visitor)
-        
+
         visitor_response = VisitorCancellationResponse.new(visit:)
         visitor_response.cancel!
         visit.reload
       end
 
       it 'records the visitor as creator for cancellation' do
-        _, booked, cancelled = events
+        _, _, cancelled = events
         expect(cancelled.state).to eq('cancelled')
         expect(cancelled.user_name).to eq(visit.principal_visitor.full_name)
       end
