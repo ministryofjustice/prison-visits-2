@@ -6,7 +6,7 @@ address: |-
 postcode: DH1 5YA
 email_address: Unavailable
 phone_no: 0300 303 0632
-enabled: true
+enabled: false
 private: false
 closed: false
 adult_age: 18

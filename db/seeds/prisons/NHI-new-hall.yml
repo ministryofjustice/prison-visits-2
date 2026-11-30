@@ -6,7 +6,7 @@ address: |-
 postcode: WF4 4XX
 email_address: Unavailable
 phone_no: 0300 060 6515
-enabled: true
+enabled: false
 private: false
 closed: false
 adult_age: 18
