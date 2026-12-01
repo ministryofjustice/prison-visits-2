@@ -61,5 +61,50 @@ RSpec.describe VisitTimeline do
         expect(withdrawn.user_name).to eq(visit.principal_visitor.full_name)
       end
     end
+
+    describe 'for a cancelled visit with nil creator' do
+      before do
+        visit.accept
+        VisitStateChange.last.update!(creator: nil)
+
+        visit.cancel!
+        visit.reload
+      end
+
+      it 'handles nil creator gracefully' do
+        _, _, cancelled = events
+        expect(cancelled.state).to eq('cancelled')
+        expect(cancelled.user_name).to be_nil
+      end
+    end
+
+    describe 'for a visitor cancelled visit' do
+      before do
+        visit.accept
+        VisitStateChange.last.update!(creator: visit.principal_visitor)
+
+        visitor_response = VisitorCancellationResponse.new(visit:)
+        visitor_response.cancel!
+        visit.reload
+      end
+
+      it 'records the visitor as creator for cancellation' do
+        _, _, cancelled = events
+        expect(cancelled.state).to eq('cancelled')
+        expect(cancelled.user_name).to eq(visit.principal_visitor.full_name)
+      end
+
+      it 'resolves a public-app cancellation creator' do
+        cancelled = visit.visit_state_changes.find_by!(visit_state: 'cancelled')
+        cancelled.update!(
+          creator_type: 'Staff::Visitor',
+          creator_id: visit.principal_visitor.id)
+        visit.reload
+
+        expect(cancelled.reload.creator).to eq(visit.principal_visitor)
+        cancelled_event = events.find { |event| event.state == 'cancelled' }
+        expect(cancelled_event.user_name).to eq(visit.principal_visitor.full_name)
+      end
+    end
   end
 end
