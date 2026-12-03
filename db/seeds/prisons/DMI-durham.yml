@@ -7,7 +7,7 @@ address: |-
 postcode: DH1 3HU
 email_address: Unavailable
 phone_no: 0300 303 2300
-enabled: true
+enabled: false
 private: false
 closed: false
 adult_age: 10

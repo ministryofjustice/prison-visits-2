@@ -6,7 +6,7 @@ address: |-
 postcode: CM2 6LQ
 email_address: Unknown
 phone_no: 0808 168 8248
-enabled: true
+enabled: false
 private: false
 closed: false
 adult_age: 12
